@@ -341,3 +341,169 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   transform: translateX(2px);
   color: #F59E0B;
 }
+
+/* ========================================================
+   EXACT INFOGRAPHIC 5-STEP RIBBON SYSTEM (User Requested)
+   ======================================================== */
+
+.infographic-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.infographic-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border-top-left-radius: 120px;
+  border-bottom-left-radius: 120px;
+  border-top-right-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.32), 0 4px 12px -2px rgba(0, 0, 0, 0.12);
+  margin-bottom: 2.25rem;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+.infographic-card:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: 0 24px 44px -10px rgba(0, 0, 0, 0.38);
+}
+
+.infographic-num {
+  width: 80px;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1;
+  padding-left: 0.75rem;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .infographic-num {
+    width: 110px;
+    min-width: 110px;
+    font-size: 3.5rem;
+    padding-left: 1.5rem;
+  }
+}
+
+.infographic-ribbon {
+  position: relative;
+  flex: 1;
+  color: #ffffff;
+  padding: 1.35rem 1.5rem 1.35rem 1.5rem;
+  border-top-right-radius: 28px;
+  border-bottom-left-radius: 28px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+  margin-right: 12px;
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.32);
+  clip-path: polygon(-20px 0, 100% 0, calc(100% - 24px) 100%, -20px 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .infographic-ribbon {
+    padding: 1.6rem 2.5rem 1.6rem 2rem;
+    clip-path: polygon(-24px 0, 100% 0, calc(100% - 32px) 100%, -24px 100%);
+    margin-right: 16px;
+  }
+}
+
+/* 3D Fold Crease on Top Left (Authentic ribbon fold-under tab) */
+.infographic-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -14px;
+  width: 14px;
+  height: 12px;
+  border-top-left-radius: 4px;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  z-index: 2;
+}
+
+/* Step 1: Teal / Cyan (#14B8A6 -> #0D9488) */
+.ribbon-teal {
+  background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+}
+.ribbon-teal::before {
+  background: #0F766E;
+}
+.num-teal {
+  color: #0D9488;
+}
+
+/* Step 2: Warm Amber / Gold (#FBBF24 -> #F59E0B) */
+.ribbon-amber {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+}
+.ribbon-amber::before {
+  background: #B45309;
+}
+.num-amber {
+  color: #F59E0B;
+}
+
+/* Step 3: Vivid Red-Orange (#FB923C -> #EA580C) */
+.ribbon-orange {
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+}
+.ribbon-orange::before {
+  background: #9A3412;
+}
+.num-orange {
+  color: #EA580C;
+}
+
+/* Step 4: Magenta / Deep Rose (#F43F5E -> #E11D48) */
+.ribbon-rose {
+  background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+}
+.ribbon-rose::before {
+  background: #9F1239;
+}
+.num-rose {
+  color: #E11D48;
+}
+
+/* Step 5: Royal Purple (#A855F7 -> #9333EA) */
+.ribbon-purple {
+  background: linear-gradient(135deg, #A855F7 0%, #9333EA 100%);
+}
+.ribbon-purple::before {
+  background: #6B21A8;
+}
+.num-purple {
+  color: #9333EA;
+}
+
+.infographic-topic-pill {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.infographic-topic-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}

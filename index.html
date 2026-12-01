@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Cache Reset Headers -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
   <title>INNOBUS 2027 - International Conference on Innovative Business Practices | Department of Commerce, Vidyasagar University &amp; ICMAI</title>
   
   <!-- Meta SEO -->
@@ -37,7 +43,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link id="site-stylesheet" rel="stylesheet" href="assets/css/style.css?v=20261202">
+  <script>
+    (function () {
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+          window.location.reload();
+        }
+      });
+
+      var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+      var isReload = (nav.length && nav[0].type === 'reload') ||
+                     (window.performance && performance.navigation && performance.navigation.type === 1);
+
+      if (isReload) {
+        if ('caches' in window) {
+          caches.keys().then(function (names) {
+            names.forEach(function (name) { caches.delete(name); });
+          });
+        }
+        var bust = 'v=' + Date.now();
+        var cssLink = document.getElementById('site-stylesheet');
+        if (cssLink) {
+          cssLink.href = 'assets/css/style.css?' + bust;
+        }
+        if (window.fetch) {
+          fetch('assets/js/main.js?v=20261202', { cache: 'reload' }).catch(function () {});
+        }
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
 
@@ -562,7 +597,7 @@
   </section>
 
   <!-- ==================== 5. SECTION: SUB-THEMES (CALL FOR PAPERS) - Color: Electric Violet & Royal Purple (Exact 5 Sub-themes from document) ==================== -->
-  <section id="theme" class="relative overflow-hidden bg-[#3B0764] text-white pt-8 pb-0">
+  <section id="theme" class="relative overflow-hidden bg-[#3B0764] text-white pt-16 pb-0 scroll-mt-24">
 
     <!-- Transparent Polka Dot Matrix Pattern -->
     <svg class="absolute inset-0 w-full h-full opacity-[0.11] pointer-events-none select-none z-0" aria-hidden="true">
@@ -722,11 +757,11 @@
               </li>
               <li class="subtheme-item flex items-start gap-2">
                 <i class="fa-solid fa-angle-right text-amber-400 mt-0.5 shrink-0 text-xs"></i>
-                <span>Global Business and International Trade</span>
+                <span>Any other topics within the scope of the conference theme</span>
               </li>
               <li class="subtheme-item flex items-start gap-2">
                 <i class="fa-solid fa-angle-right text-amber-400 mt-0.5 shrink-0 text-xs"></i>
-                <span>Any other topics within the scope of the conference theme</span>
+                <span>Global Business and International Trade</span>
               </li>
             </ul>
           </div>
@@ -1189,24 +1224,24 @@
     <div class="orb w-80 h-80 -left-20 top-16 bg-purple-600/20" aria-hidden="true"></div>
     <div class="orb w-72 h-72 right-[-50px] bottom-24 bg-fuchsia-500/15" style="animation-delay: -6s;" aria-hidden="true"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       
-      <div class="text-center mb-10">
+      <div class="text-center mb-5">
         <span class="section-heading-badge bg-purple-950/80 border border-purple-400/40 text-purple-200">
           <i class="fa-solid fa-bed"></i> Hospitality &amp; Stay
         </span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white">
           Accommodation
         </h2>
-        <div class="w-20 h-1 bg-amber-400 mx-auto rounded-full mt-3"></div>
+        <div class="w-20 h-1 bg-amber-400 mx-auto rounded-full mt-2.5"></div>
       </div>
 
-      <div class="max-w-6xl mx-auto space-y-8">
+      <div class="max-w-7xl mx-auto space-y-4">
         
         <!-- University Accommodation Notice & Intimation Email Box -->
-        <div class="glass-box card-interactive p-6 sm:p-8 rounded-3xl border border-purple-400/30 shadow-2xl">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-3 max-w-3xl">
+        <div class="glass-box card-interactive p-4 sm:p-5 rounded-2xl border border-purple-400/30 shadow-2xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-1.5 max-w-3xl">
               <h3 class="text-xl sm:text-2xl font-bold font-heading text-amber-300 flex items-center gap-2">
                 <i class="fa-solid fa-hotel"></i> University Accommodation
               </h3>
@@ -1214,7 +1249,7 @@
                 Arrangement for accommodation can be made for a limited number of participants on a first-come, first-served basis on payment of <strong class="text-amber-300 font-semibold">Rs. 500 per bed</strong>, for which prior intimation is required at least ten days before the conference.
               </p>
             </div>
-            <div class="shrink-0 p-4 rounded-2xl bg-purple-950/85 border border-amber-400/40 shadow-lg text-left">
+            <div class="shrink-0 p-3 rounded-xl bg-purple-950/85 border border-amber-400/40 shadow-lg text-left">
               <span class="block text-xs text-amber-300 font-semibold uppercase tracking-wider mb-1">
                 <i class="fa-solid fa-envelope mr-1"></i> Prior Intimation &amp; Queries:
               </span>
@@ -1232,270 +1267,240 @@
         </div>
 
         <!-- Section Heading for Recommended Hotels -->
-        <div class="pt-2 text-center sm:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-900/60 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+        <div class="pt-1 text-center sm:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-purple-900/60 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
             <i class="fa-solid fa-hotel text-amber-400"></i> Self-Booking Hotel Options
           </div>
           <h4 class="text-xl sm:text-2xl font-bold font-heading text-white">
             Nearby Hotels &amp; Lodging in Midnapore
           </h4>
-          <p class="text-xs sm:text-sm text-purple-200 mt-1">
+          <p class="text-xs sm:text-sm text-purple-200 mt-0.5">
             Participants desiring independent hotel lodging can book rooms directly with any of the following hotels:
           </p>
         </div>
 
-        <!-- Hotel Directory Grid (6 Hotels) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Hotel Directory Grid (6 Hotels - Ultra-Compact Multi-Column Layout) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5">
 
           <!-- Hotel 1: Hotel Asmit Regency -->
-          <div class="glass-box card-interactive rounded-3xl border border-amber-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/asmit_regency_hotel.jpg" alt="Hotel Asmit Regency Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Near Jagannath Mandir
+          <div class="glass-box card-interactive rounded-xl border border-amber-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/asmit_regency_hotel.jpg" alt="Hotel Asmit Regency Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                Hotel Asmit Regency
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">Jagannath Chowk</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                AC &amp; Non-AC rooms with multi-cuisine restaurant.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Wi-Fi
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Park
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  Hotel Asmit Regency
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> Mahatabpur / Jagannath Chowk, Midnapore
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Comfortable AC and Non-AC lodging with an on-site multi-cuisine restaurant, ideal for conference attendees.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Free Wi-Fi
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Restaurant
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Parking
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://asmitregencyhotel.com/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-hotel shrink-0"></i> <span>Book Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://asmitregencyhotel.com/" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hotel"></i> Book Hotel Directly
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
           <!-- Hotel 2: Jack Paul Residency -->
-          <div class="glass-box card-interactive rounded-3xl border border-purple-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/jack_paul_residency.jpg" alt="Jack Paul Residency Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Keranitola, Midnapore
+          <div class="glass-box card-interactive rounded-xl border border-purple-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/jack_paul_residency.jpg" alt="Jack Paul Residency Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                Jack Paul Residency
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">Keranitola, Midnapore</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                Modern suites, banquet hall &amp; 24h guest service.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Wi-Fi
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-bell-concierge text-amber-400 text-[10px]"></i> 24h
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  Jack Paul Residency
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> Keranitola, Midnapore, West Bengal
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Modern suites and deluxe rooms with multi-cuisine dining, banquet facilities, and 24-hour guest assistance.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Free Wi-Fi
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-bell-concierge text-amber-400 text-[10px]"></i> 24h Service
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://jackpaulresidency.com/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-hotel shrink-0"></i> <span>Book Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://jackpaulresidency.com/" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hotel"></i> Book Hotel Directly
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
           <!-- Hotel 3: Hotel Light House -->
-          <div class="glass-box card-interactive rounded-3xl border border-purple-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/hotel_light_house.jpg" alt="Hotel Light House Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Station Road, Midnapore
+          <div class="glass-box card-interactive rounded-xl border border-purple-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/hotel_light_house.jpg" alt="Hotel Light House Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                Hotel Light House
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">Station Rd, Golbazar</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                Premium AC rooms &amp; banquet next to Station.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Wi-Fi
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-train text-amber-400 text-[10px]"></i> Station
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Park
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  Hotel Light House
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> Station Road, Golbazar, Midnapore
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Prime location next to Midnapore Railway Station, offering premium AC rooms, banquet hall, and round-the-clock service.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Free Wi-Fi
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-train text-amber-400 text-[10px]"></i> Near Station
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Parking
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://hotelighthouse.com/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-hotel shrink-0"></i> <span>Book Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://hotelighthouse.com/" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hotel"></i> Book Hotel Directly
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
           <!-- Hotel 4: The Orbit Hotel Midnapore -->
-          <div class="glass-box card-interactive rounded-3xl border border-purple-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/orbit_hotel_midnapore.jpg" alt="The Orbit Hotel Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Midnapore Bypass / NH-60
+          <div class="glass-box card-interactive rounded-xl border border-purple-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/orbit_hotel_midnapore.jpg" alt="The Orbit Hotel Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                The Orbit Hotel
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">NH-60 Bypass, Midnapore</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                Upscale furnished rooms, halls &amp; fine dining.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Wi-Fi
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Park
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  The Orbit Hotel
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> By Chocolate Hotels, Midnapore
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Upscale hotel with premium furnished rooms, banquet halls, fine dining restaurant, and modern amenities.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Free Wi-Fi
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Fine Dining
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Parking
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://chocolatehotels.in/orbithotelsmidnapore/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-hotel shrink-0"></i> <span>Book Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://chocolatehotels.in/orbithotelsmidnapore/" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hotel"></i> Book Hotel Directly
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
           <!-- Hotel 5: Hotel Hindusthan -->
-          <div class="glass-box card-interactive rounded-3xl border border-purple-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/hotel_hindusthan.jpg" alt="Hotel Hindusthan Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Keranitola Chawk
+          <div class="glass-box card-interactive rounded-xl border border-purple-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/hotel_hindusthan.jpg" alt="Hotel Hindusthan Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                Hotel Hindusthan
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">Keranitola Chawk</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                Budget AC/Non-AC stay &amp; dining near Station.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Wi-Fi
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-bell-concierge text-amber-400 text-[10px]"></i> 24h
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-train text-amber-400 text-[10px]"></i> Station
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  Hotel Hindusthan
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> Station Road, Keranitola, Midnapore
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Well-known budget hotel near Midnapore Railway Station offering AC/Non-AC rooms, on-site dining, and 24-hour service.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-wifi text-amber-400 text-[10px]"></i> Free Wi-Fi
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-bell-concierge text-amber-400 text-[10px]"></i> Room Service
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-train text-amber-400 text-[10px]"></i> Near Station
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://share.google/MOrFF9vc3GkaL9Vf9" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-location-dot shrink-0"></i> <span>View Map</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://share.google/MOrFF9vc3GkaL9Vf9" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-location-dot"></i> View &amp; Book on Google
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
           <!-- Hotel 6: Rani Shiromoni Paryatak Abas (WBTDC) -->
-          <div class="glass-box card-interactive rounded-3xl border border-purple-400/30 overflow-hidden flex flex-col justify-between shadow-xl bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
-            <div>
-              <div class="relative h-48 overflow-hidden">
-                <img src="assets/images/rani_shiromoni_abas.jpg" alt="Rani Shiromoni Paryatak Abas WBTDC Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-xs text-slate-200 font-semibold flex items-center gap-1">
-                  <i class="fa-solid fa-location-dot text-amber-400"></i> Daak Bunglow Road
+          <div class="glass-box card-interactive rounded-xl border border-purple-400/30 overflow-hidden flex flex-col shadow-lg bg-gradient-to-b from-purple-950/70 to-slate-900/90 group">
+            <div class="relative h-20 sm:h-24 overflow-hidden shrink-0">
+              <img src="assets/images/rani_shiromoni_abas.jpg" alt="Rani Shiromoni Paryatak Abas WBTDC Midnapore" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-2 sm:p-2.5 flex flex-col flex-1 gap-1">
+              <h5 class="text-lg font-bold font-heading text-white leading-tight">
+                Rani Shiromoni Paryatak Abas
+              </h5>
+              <p class="text-xs text-amber-300/90 font-medium leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[10px] shrink-0"></i> <span class="truncate">Daak Bunglow Rd</span>
+              </p>
+              <p class="text-xs text-slate-300 leading-tight">
+                Serene WBTDC lodge rooms with campus dining.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-building-columns text-amber-400 text-[10px]"></i> WBTDC
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] leading-none bg-slate-900/80 border border-white/10 text-slate-300 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Park
                 </span>
               </div>
-              <div class="p-5">
-                <h5 class="text-lg font-bold font-heading text-white mb-1">
-                  Rani Shiromoni Paryatak Abas
-                </h5>
-                <p class="text-xs text-amber-300/90 font-medium mb-3 flex items-center gap-1">
-                  <i class="fa-solid fa-map-pin text-[10px]"></i> WBTDC Tourism Property, Midnapore
-                </p>
-                <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                  Official West Bengal Tourism lodge offering serene AC/Non-AC rooms, peaceful campus environment, and dining.
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-building-columns text-amber-400 text-[10px]"></i> WBTDC Lodge
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-utensils text-amber-400 text-[10px]"></i> Dining
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900/80 border border-white/10 text-slate-300 flex items-center gap-1">
-                    <i class="fa-solid fa-square-parking text-amber-400 text-[10px]"></i> Parking
-                  </span>
-                </div>
+              <div class="mt-auto pt-1">
+                <a href="https://rani-shiromoni-paryatak-abas-midnapore-wbtdc.hotelsgds.com/amp/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-1 px-2 rounded-lg font-bold text-xs uppercase tracking-normal text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow transition flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-hotel shrink-0"></i> <span>Book Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                </a>
               </div>
-            </div>
-            <div class="p-5 pt-0">
-              <a href="https://rani-shiromoni-paryatak-abas-midnapore-wbtdc.hotelsgds.com/amp/" target="_blank" rel="noopener noreferrer" 
-                 class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-hotel"></i> Book Hotel Directly
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
             </div>
           </div>
 
@@ -1781,6 +1786,6 @@
   </div>
 
   <!-- Interactive JavaScript Engine -->
-  <script src="assets/js/main.js"></script>
+  <script id="site-script" src="assets/js/main.js?v=20261202"></script>
 </body>
 </html>
